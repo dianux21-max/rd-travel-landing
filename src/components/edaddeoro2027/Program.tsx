@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
-import { AccordionItem } from "@/components/edaddeoro2027/Faq";
+import { AccordionItem } from "@/components/ui/AccordionItem";
 import { program } from "@/lib/content-edaddeoro2027";
 
 export default function Program() {
