@@ -36,6 +36,7 @@ export default async function GraciasPage({
   const leadId =
     typeof rawLeadId === "string" && UUID_PATTERN.test(rawLeadId) ? rawLeadId : null;
 
+  let leadExists = false;
   let presetDestination: string | null = null;
   let whatsappLink = buildWhatsAppLink(
     settings.whatsappNumber,
@@ -48,6 +49,7 @@ export default async function GraciasPage({
       .select("trip_destination, page_path")
       .eq("id", leadId)
       .single();
+    leadExists = Boolean(lead);
     presetDestination = lead?.trip_destination ?? null;
 
     const override = getWhatsappOverride(lead?.page_path);
@@ -84,7 +86,7 @@ export default async function GraciasPage({
           <AutoRedirect whatsappLink={whatsappLink} />
         )}
       </Container>
-      <FireLeadConversion />
+      <FireLeadConversion leadId={leadExists ? leadId : null} />
       <AnalyticsTracker pagePath="/gracias" fireOnMount="gracias_view" />
     </main>
   );

@@ -8,6 +8,7 @@ import {
   subheadline,
   ctaLabel,
   TRIP_HINT,
+  CONTENT_NAME,
 } from "@/lib/content-europa2027";
 
 import Hero from "@/components/europa2027/Hero";
@@ -21,6 +22,7 @@ import Footer from "@/components/captura/Footer";
 import StickyMobileCta from "@/components/captura/StickyMobileCta";
 import WhatsAppFloatingButton from "@/components/captura/WhatsAppFloatingButton";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import MetaPixelCampaignEvents from "@/components/MetaPixelCampaignEvents";
 import SocialProofPopup from "@/components/captura/SocialProofPopup";
 import { getRecentLeadSignals } from "@/lib/admin/social-proof";
 
@@ -104,6 +106,7 @@ export default async function Europa2027Page({
       <WhatsAppFloatingButton href={whatsappLink} />
       <SocialProofPopup signals={socialSignals} />
       <AnalyticsTracker pagePath="/europa-2027" fireOnMount="page_view" utm={utm} />
+      <MetaPixelCampaignEvents contentName={CONTENT_NAME} />
       <script
         type="application/ld+json"
         nonce={nonce}

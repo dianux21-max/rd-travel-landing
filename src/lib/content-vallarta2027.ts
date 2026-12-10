@@ -1,4 +1,5 @@
 export const TRIP_HINT = "Samba Vallarta Todo Incluido - Semana Santa 2027 (22 al 25 de marzo)";
+export const CONTENT_NAME = "Samba Vallarta Semana Santa 2027";
 
 export const WHATSAPP_NUMBER = "523314145865";
 export const WHATSAPP_MESSAGE =

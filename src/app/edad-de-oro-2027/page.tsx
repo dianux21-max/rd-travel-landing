@@ -121,9 +121,8 @@ export default async function EdadDeOro2027Page({
         text="Edad de Oro 2027 · todo incluido"
         label="Informes por WhatsApp"
         whatsappHref={whatsappLink}
-        gaOption={GENERIC_OPTION}
       />
-      <WhatsAppFloatingButton href={whatsappLink} gaOption={GENERIC_OPTION} />
+      <WhatsAppFloatingButton href={whatsappLink} />
       <SocialProofPopup signals={socialSignals} />
       <AnalyticsTracker pagePath={PAGE_PATH} fireOnMount="page_view" utm={utm} />
       <MetaPixelCampaignEvents contentName={CONTENT_NAME} />

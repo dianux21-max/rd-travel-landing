@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { trackEvent } from "@/lib/analytics/track-actions";
 import { trackWhatsAppClick } from "@/lib/analytics/ga4";
+import { trackMetaEvent } from "@/lib/analytics";
 
 const SESSION_KEY = "rdtravel_session_id";
 const HEARTBEAT_MS = 20000;
@@ -62,10 +63,16 @@ export default function AnalyticsTracker({
       if (eventType) {
         trackEvent({ ...base, eventType });
         if (eventType === "whatsapp_click") {
-          trackWhatsAppClick(
-            target?.getAttribute("data-ga-location") ?? "desconocido",
-            target?.getAttribute("data-ga-option") ?? undefined
-          );
+          const location = target?.getAttribute("data-ga-location") ?? "desconocido";
+          const option = target?.getAttribute("data-ga-option") ?? undefined;
+          trackWhatsAppClick(location, option);
+          // Meta Pixel "Contact" on the exact same clicks as GA4 clic_whatsapp
+          // (consent-gated inside trackMetaEvent). content_name = the package
+          // picked if the button has one, otherwise the button's location.
+          trackMetaEvent("Contact", {
+            content_name: option ?? location,
+            content_category: pagePath,
+          });
         }
       }
     }

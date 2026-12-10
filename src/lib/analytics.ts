@@ -10,31 +10,33 @@ declare global {
 }
 
 /**
- * Fires the lead-conversion event to Meta Pixel / TikTok Pixel, if the
- * scripts are loaded (see MarketingPixels.tsx) and the visitor has granted
- * marketing consent.
- */
-export function trackLeadConversion() {
-  if (getConsentSnapshot() !== "granted") return;
-
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "Lead");
-  }
-  if (typeof window.ttq?.track === "function") {
-    window.ttq.track("SubmitForm");
-  }
-}
-
-/**
  * Fires a standard Meta Pixel event, only with marketing consent and once
- * the pixel script is loaded. Returns false if it couldn't fire yet.
+ * the pixel script is loaded (see MarketingPixels.tsx). Returns false if it
+ * couldn't fire (yet). `eventID` lets Meta deduplicate repeats.
  */
 export function trackMetaEvent(
   event: string,
-  params?: Record<string, string | number>
+  params?: Record<string, string | number>,
+  eventID?: string
 ): boolean {
   if (getConsentSnapshot() !== "granted") return false;
   if (typeof window.fbq !== "function") return false;
-  window.fbq("track", event, params);
+  if (eventID) {
+    window.fbq("track", event, params, { eventID });
+  } else {
+    window.fbq("track", event, params);
+  }
   return true;
+}
+
+/**
+ * Lead conversion for Meta Pixel (+ TikTok if loaded). Returns false if the
+ * Meta pixel isn't ready yet, so the caller can retry.
+ */
+export function trackLeadConversion(leadId: string): boolean {
+  const fired = trackMetaEvent("Lead", { content_name: "Formulario de cotización" }, `lead_${leadId}`);
+  if (fired && typeof window.ttq?.track === "function") {
+    window.ttq.track("SubmitForm");
+  }
+  return fired;
 }

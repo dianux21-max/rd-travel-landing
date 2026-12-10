@@ -1,7 +1,7 @@
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import CtaButton from "@/components/ui/CtaButton";
-import { ctaLabel, GENERIC_OPTION } from "@/lib/content-edaddeoro2027";
+import { ctaLabel } from "@/lib/content-edaddeoro2027";
 
 // Same look as captura/FinalCta, but this page closes with WhatsApp instead of
 // the lead form. Keeps id="formulario" so StickyMobileCta / the floating
@@ -34,7 +34,6 @@ export default function ClosingCta({ whatsappLink }: { whatsappLink: string }) {
               icon="ic:baseline-whatsapp"
               dataTrack="whatsapp_click"
               gaLocation="cierre"
-              gaOption={GENERIC_OPTION}
             >
               {ctaLabel}
             </CtaButton>

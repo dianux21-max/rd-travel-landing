@@ -1,4 +1,5 @@
 export const TRIP_HINT = "Circuito Europa Nefertari 2027 (España, Francia, Suiza, Italia)";
+export const CONTENT_NAME = "Europa 2027 Circuito Nefertari";
 
 export const eyebrow = "Circuito Europa 2027 · Sale de Guadalajara";
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Icon } from "@iconify/react";
 import Container from "@/components/ui/Container";
 import CtaButton from "@/components/ui/CtaButton";
-import { eyebrow, headline, subheadline, ctaLabel, GENERIC_OPTION } from "@/lib/content-edaddeoro2027";
+import { eyebrow, headline, subheadline, ctaLabel } from "@/lib/content-edaddeoro2027";
 
 export default function Hero({ whatsappLink }: { whatsappLink: string }) {
   return (
@@ -40,7 +40,6 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
               dataTrack="whatsapp_click"
               className="sm:whitespace-nowrap"
               gaLocation="hero"
-              gaOption={GENERIC_OPTION}
             >
               {ctaLabel}
             </CtaButton>
