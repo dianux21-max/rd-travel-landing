@@ -8,9 +8,11 @@ export const TRIP_HINT = "Colombia Esencial 2027 desde Guadalajara (Bogotá, Car
 export const WHATSAPP_NUMBER = "523338144369";
 export const WHATSAPP_MESSAGE = "Hola RD Travel, me interesa Colombia Esencial 2027";
 
-// Marker: set to "/colombia-2027/hero.jpg" (or similar) once the Cartagena
-// photo / flyer arrives. While null, the hero shows a brand gradient instead.
-export const heroImage: { src: string; alt: string } | null = null;
+// Cartagena photo cropped from the operator flyer (no baked-in text).
+export const heroImage: { src: string; alt: string } | null = {
+  src: "/images/colombia-2027/cartagena-hero.webp",
+  alt: "Calle colonial de Cartagena de Indias con balcones de colores y la cúpula de la catedral al fondo",
+};
 
 export const eyebrow = "Salidas grupales garantizadas 2027";
 export const headlineMain = "Colombia Esencial 2027";
@@ -42,22 +44,26 @@ export const metaKeywords = [
 export const destinations = [
   {
     name: "Bogotá",
-    icon: "solar:city-bold-duotone",
+    image: "/images/colombia-2027/bogota.webp",
+    alt: "Vista nocturna de Bogotá con sus rascacielos iluminados",
     line: "Llegada al aeropuerto internacional El Dorado · Opcional: Catedral de Sal de Zipaquirá.",
   },
   {
     name: "Cartagena",
-    icon: "solar:sun-2-bold-duotone",
+    image: "/images/colombia-2027/cartagena.webp",
+    alt: "Torre del Reloj y ciudad amurallada de Cartagena frente al mar",
     line: "City Tour por la ciudad amurallada, la joya del Caribe colombiano.",
   },
   {
     name: "Medellín",
-    icon: "solar:map-point-wave-bold-duotone",
+    image: "/images/colombia-2027/medellin.webp",
+    alt: "Metro de Medellín cruzando el centro de la ciudad",
     line: "Plaza Botero, Pueblito Paisa, Metrocable y Comuna 13 (opcional).",
   },
   {
     name: "Guatapé",
-    icon: "solar:mountains-bold-duotone",
+    image: "/images/colombia-2027/guatape.webp",
+    alt: "Calle empedrada de Guatapé con fachadas y zócalos de colores",
     line: "Fachadas con zócalos de colores y el imponente Peñón de Guatapé.",
   },
 ];
@@ -69,7 +75,6 @@ export const includes = [
   { icon: "solar:bed-bold-duotone", label: "Hospedaje: 2 noches en Bogotá, 2 noches en Medellín, 3 noches en Cartagena." },
   { icon: "solar:map-bold-duotone", label: "City tour por Cartagena." },
   { icon: "solar:mountains-bold-duotone", label: "Visita a Guatapé y su Peñol." },
-  { icon: "solar:plane-bold-duotone", label: "Vuelos internos." },
 ];
 
 export const departures = {
@@ -200,7 +205,7 @@ export const requirements = {
 // Replaces the site-wide "¿Y si me dejan plantado?" body (it mentions trips
 // that need full payment; this one is apartado + abonos).
 export const objectionBody =
-  "Trabajamos con proveedores directos, sin intermediarios. Apartas con $5,000 MXN por persona y pagas en abonos. Te mandamos comprobante de cada abono y, antes de pagar, te damos por escrito lo que incluye tu viaje.";
+  "Trabajamos con operadores mayoristas reconocidos. Apartas con $5,000 MXN por persona y pagas en abonos. Te mandamos comprobante de cada abono y, antes de pagar, te damos por escrito lo que incluye tu viaje.";
 
 // FAQ answers only restate facts from the program above.
 export const faq = [

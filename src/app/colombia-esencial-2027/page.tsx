@@ -35,8 +35,6 @@ import MetaPixelCampaignEvents from "@/components/MetaPixelCampaignEvents";
 import { getRecentLeadSignals } from "@/lib/admin/social-proof";
 
 // Campaign page: noindex, not in sitemap.ts, not linked from /captura.
-// TODO: when the Cartagena photo arrives, add opengraph-image.jpg /
-// twitter-image.jpg in this folder (see /edad-de-oro-2027) and set heroImage.
 export const metadata: Metadata = {
   title: headline,
   description: metaDescription,
@@ -120,7 +118,7 @@ export default async function ColombiaEsencial2027Page({
       </main>
       <Footer />
       <StickyMobileCta
-        text="Colombia 2027 · desde $28,900"
+        text="Desde $28,900 MXN"
         label="Informes por WhatsApp"
         whatsappHref={whatsappLink}
         gaOption={CONTENT_NAME}

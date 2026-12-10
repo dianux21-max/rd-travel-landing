@@ -32,10 +32,10 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
       />
       {heroImage && (
         <div aria-hidden="true" className="absolute inset-0 -z-10 lg:hidden">
-          <Image src={heroImage.src} alt="" fill priority sizes="100vw" className="object-cover opacity-35" />
+          <Image src={heroImage.src} alt="" fill priority sizes="100vw" className="object-cover opacity-70" />
           <div
             className="absolute inset-0"
-            style={{ background: "linear-gradient(180deg, rgba(18,11,30,0.55) 0%, rgba(18,11,30,0.95) 100%)" }}
+            style={{ background: "linear-gradient(180deg, rgba(18,11,30,0.55) 0%, rgba(18,11,30,0.7) 45%, rgba(18,11,30,0.96) 100%)" }}
           />
         </div>
       )}

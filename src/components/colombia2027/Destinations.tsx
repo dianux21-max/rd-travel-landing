@@ -1,4 +1,4 @@
-import { Icon } from "@iconify/react";
+import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import { destinations } from "@/lib/content-colombia2027";
@@ -16,14 +16,17 @@ export default function Destinations() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((dest, index) => (
             <Reveal key={dest.name} delay={index * 0.08}>
-              <div className="glass lift flex h-full gap-4 rounded-[var(--radius-lg)] p-5 lg:flex-col">
-                <div
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                  style={{ background: "color-mix(in srgb, var(--violet) 18%, transparent)" }}
-                >
-                  <Icon icon={dest.icon} width={22} height={22} color="var(--violet)" />
+              <div className="glass lift h-full overflow-hidden rounded-[var(--radius-lg)]">
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={dest.image}
+                    alt={dest.alt}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
-                <div>
+                <div className="p-5">
                   <h3 className="font-heading text-lg font-bold">{dest.name}</h3>
                   <p className="mt-1 text-sm text-[var(--ink-muted)]">{dest.line}</p>
                 </div>
