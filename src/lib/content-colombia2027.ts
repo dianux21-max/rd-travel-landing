@@ -202,11 +202,6 @@ export const requirements = {
   checkMigUrl: "https://apps.migracioncolombia.gov.co/pre-registro/es/DatosViaje",
 };
 
-// Replaces the site-wide "¿Y si me dejan plantado?" body (it mentions trips
-// that need full payment; this one is apartado + abonos).
-export const objectionBody =
-  "Trabajamos con operadores mayoristas reconocidos. Apartas con $5,000 MXN por persona y pagas en abonos. Te mandamos comprobante de cada abono y, antes de pagar, te damos por escrito lo que incluye tu viaje.";
-
 // FAQ answers only restate facts from the program above.
 export const faq = [
   {

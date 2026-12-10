@@ -7,9 +7,12 @@ import { objectionHandling, testimonials } from "@/lib/content";
 export default function Testimonials({
   heading,
   objectionBody = objectionHandling.body,
+  showObjection = true,
 }: {
   heading?: ReactNode;
   objectionBody?: string;
+  /** false hides the "¿Y si me dejan plantado?" block (title, text and FAQ link). */
+  showObjection?: boolean;
 } = {}) {
   return (
     <section className="py-16 sm:py-24">
@@ -54,24 +57,26 @@ export default function Testimonials({
           ))}
         </div>
 
-        <Reveal delay={0.2}>
-          <div className="glass-highlight glass mx-auto mt-10 max-w-3xl rounded-[var(--radius-lg)] p-6 text-center sm:p-8">
-            <Icon
-              icon="solar:question-circle-bold-duotone"
-              width={32}
-              height={32}
-              className="mx-auto text-[var(--sky)]"
-            />
-            <h3 className="font-heading mt-3 text-lg font-bold">{objectionHandling.title}</h3>
-            <p className="mt-2 text-[var(--ink-muted)]">{objectionBody}</p>
-            <a
-              href="#faq"
-              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--sky)] underline-offset-4 hover:underline"
-            >
-              ¿Tienes más dudas? Ve las preguntas frecuentes →
-            </a>
-          </div>
-        </Reveal>
+        {showObjection && (
+          <Reveal delay={0.2}>
+            <div className="glass-highlight glass mx-auto mt-10 max-w-3xl rounded-[var(--radius-lg)] p-6 text-center sm:p-8">
+              <Icon
+                icon="solar:question-circle-bold-duotone"
+                width={32}
+                height={32}
+                className="mx-auto text-[var(--sky)]"
+              />
+              <h3 className="font-heading mt-3 text-lg font-bold">{objectionHandling.title}</h3>
+              <p className="mt-2 text-[var(--ink-muted)]">{objectionBody}</p>
+              <a
+                href="#faq"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--sky)] underline-offset-4 hover:underline"
+              >
+                ¿Tienes más dudas? Ve las preguntas frecuentes →
+              </a>
+            </div>
+          </Reveal>
+        )}
       </Container>
     </section>
   );

@@ -7,7 +7,6 @@ import {
   headline,
   metaDescription,
   metaKeywords,
-  objectionBody,
   formCtaLabel,
   CONTENT_NAME,
   PAGE_PATH,
@@ -100,7 +99,7 @@ export default async function ColombiaEsencial2027Page({
         <Departures whatsappLink={whatsappLink} />
         <Itinerary />
         <Details />
-        <Testimonials objectionBody={objectionBody} />
+        <Testimonials showObjection={false} />
         <Faq />
         <FinalCta
           ctaLabel={formCtaLabel}
