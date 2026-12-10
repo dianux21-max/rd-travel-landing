@@ -32,10 +32,10 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
       />
       {heroImage && (
         <div aria-hidden="true" className="absolute inset-0 -z-10 lg:hidden">
-          <Image src={heroImage.src} alt="" fill priority sizes="100vw" className="object-cover opacity-70" />
+          <Image src={heroImage.src} alt="" fill priority sizes="100vw" className="object-cover" />
           <div
             className="absolute inset-0"
-            style={{ background: "linear-gradient(180deg, rgba(18,11,30,0.55) 0%, rgba(18,11,30,0.7) 45%, rgba(18,11,30,0.96) 100%)" }}
+            style={{ background: "linear-gradient(180deg, rgba(18,11,30,0.5) 0%, rgba(18,11,30,0.55) 70%, rgba(18,11,30,0.92) 100%)" }}
           />
         </div>
       )}
@@ -52,9 +52,13 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
             <span className="mt-1 block text-2xl text-[var(--ink)] sm:text-4xl">{headlineSub}</span>
           </h1>
 
-          <p className="mt-2 text-sm font-semibold text-[var(--ink-muted)] sm:text-lg">{subheadline}</p>
+          <p className="mt-2 text-sm font-semibold text-[var(--ink)] sm:text-lg">{subheadline}</p>
 
-          <div className="glass-strong glass-highlight mx-auto mt-4 max-w-md rounded-[var(--radius-lg)] px-4 py-3 sm:px-5 sm:py-4 lg:mx-0">
+          {/* Solid-ish fill so the small print stays readable over the mobile photo. */}
+          <div
+            className="glass-strong glass-highlight mx-auto mt-4 max-w-md rounded-[var(--radius-lg)] px-4 py-3 sm:px-5 sm:py-4 lg:mx-0"
+            style={{ background: "rgba(18,11,30,0.78)" }}
+          >
             <p className="font-heading holo-text text-2xl font-extrabold sm:text-4xl">{price}</p>
             <p className="text-sm text-[var(--ink-muted)]">{priceDetail}</p>
             <p className="mt-1 text-xs text-[var(--ink-faint)]">{priceNote}</p>
