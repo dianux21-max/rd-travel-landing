@@ -66,11 +66,7 @@ export default async function CapturaPage({
     utm_term: firstValue(params.utm_term),
   };
 
-  const whatsappLink = buildWhatsAppLink(
-    settings.whatsappNumber,
-    settings.whatsappMessage,
-    utm
-  );
+  const whatsappLink = buildWhatsAppLink(settings.whatsappNumber, settings.whatsappMessage);
 
   const isBuenFinActive = isBuenFinPromoActive();
 
@@ -82,7 +78,7 @@ export default async function CapturaPage({
           headline={settings.headline}
           subheadline={settings.subheadline}
         />
-        {isBuenFinActive && <BuenFin utm={utm} />}
+        {isBuenFinActive && <BuenFin />}
         <TrustBar />
         <BigStat />
         <Benefits />

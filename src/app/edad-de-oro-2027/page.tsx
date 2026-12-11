@@ -90,18 +90,14 @@ export default async function EdadDeOro2027Page({
   };
 
   // Generic buttons (no package picked yet).
-  const whatsappLink = buildWhatsAppLink(
-    WHATSAPP_NUMBER,
-    whatsappMessage(GENERIC_OPTION),
-    utm
-  );
+  const whatsappLink = buildWhatsAppLink(WHATSAPP_NUMBER, whatsappMessage(GENERIC_OPTION));
 
   return (
     <>
       <main id="main" className="flex-1">
         <Hero whatsappLink={whatsappLink} />
         <TrustBar />
-        <Packages utm={utm} />
+        <Packages />
         <Includes />
         <Program />
         <Benefits />

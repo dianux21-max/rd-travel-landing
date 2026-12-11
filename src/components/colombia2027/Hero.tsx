@@ -13,6 +13,8 @@ import {
   deposit,
   depositValidity,
   heroImage,
+  ctaNote,
+  priceBadge,
 } from "@/lib/content-colombia2027";
 
 // Mobile-first: most visitors come from an ad on a phone, so title, price,
@@ -21,7 +23,7 @@ import {
 // beside it on desktop, like /edad-de-oro-2027.
 export default function Hero({ whatsappLink }: { whatsappLink: string }) {
   return (
-    <section className="relative overflow-hidden pt-6 pb-12 sm:pt-20 sm:pb-24">
+    <section className="relative overflow-hidden pt-4 pb-12 sm:pt-20 sm:pb-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[140%]"
@@ -47,7 +49,7 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
             {eyebrow}
           </span>
 
-          <h1 className="font-heading text-fluid-h1 mt-3 font-extrabold">
+          <h1 className="font-heading text-fluid-h1 mt-2.5 font-extrabold">
             <span className="holo-text">{headlineMain}</span>{" "}
             <span className="mt-1 block text-2xl text-[var(--ink)] sm:text-4xl">{headlineSub}</span>
           </h1>
@@ -56,9 +58,12 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
 
           {/* Solid-ish fill so the small print stays readable over the mobile photo. */}
           <div
-            className="glass-strong glass-highlight mx-auto mt-4 max-w-md rounded-[var(--radius-lg)] px-4 py-3 sm:px-5 sm:py-4 lg:mx-0"
+            className="glass-strong glass-highlight mx-auto mt-3 max-w-md rounded-[var(--radius-lg)] px-4 py-2.5 sm:mt-4 sm:px-5 sm:py-4 lg:mx-0"
             style={{ background: "rgba(18,11,30,0.78)" }}
           >
+            <span className="glass mb-1.5 inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-[var(--amber)] sm:text-xs">
+              {priceBadge}
+            </span>
             <p className="font-heading holo-text text-2xl font-extrabold sm:text-4xl">{price}</p>
             <p className="text-sm text-[var(--ink-muted)]">{priceDetail}</p>
             <p className="mt-1 text-xs text-[var(--ink-faint)]">{priceNote}</p>
@@ -74,8 +79,12 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
             <p className="mt-0.5 text-xs text-[var(--ink-faint)]">{depositValidity}</p>
           </div>
 
-          <div className="mt-4 flex justify-center lg:justify-start">
+          <div className="mt-3 flex flex-col items-center gap-1.5 sm:mt-4 lg:items-start">
             <WhatsAppCta href={whatsappLink} location="hero" className="w-full sm:w-auto" />
+            <p className="flex items-center gap-1.5 text-xs text-[var(--ink-faint)]">
+              <Icon icon="solar:shield-check-bold" width={16} height={16} />
+              {ctaNote}
+            </p>
           </div>
         </div>
 

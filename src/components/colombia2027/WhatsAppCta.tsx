@@ -18,7 +18,7 @@ export default function WhatsAppCta({
       external
       pulse
       size="lg"
-      icon="ic:baseline-whatsapp"
+      icon={null}
       dataTrack="whatsapp_click"
       gaLocation={location}
       gaOption={CONTENT_NAME}

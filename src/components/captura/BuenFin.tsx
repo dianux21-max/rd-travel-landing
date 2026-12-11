@@ -6,21 +6,13 @@ import BuenFinMobileCarousel from "@/components/captura/BuenFinMobileCarousel";
 import { buildWhatsAppLink } from "@/lib/site-settings";
 import { buenFinPackages, BUEN_FIN_WHATSAPP_NUMBER } from "@/lib/content-buenfin";
 
-export default function BuenFin({
-  utm,
-}: {
-  utm: Record<string, string | undefined>;
-}) {
+export default function BuenFin() {
   const cards = buenFinPackages.map((pkg) => {
     const packageLabel = pkg.subtitle
       ? `${pkg.name} (${pkg.subtitle})`
       : pkg.name;
     const message = `Hola RD Travel, me interesa ${packageLabel} de la promo Buen Fin`;
-    const whatsappLink = buildWhatsAppLink(
-      BUEN_FIN_WHATSAPP_NUMBER,
-      message,
-      utm
-    );
+    const whatsappLink = buildWhatsAppLink(BUEN_FIN_WHATSAPP_NUMBER, message);
 
     return { ...pkg, whatsappLink };
   });

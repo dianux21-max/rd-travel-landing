@@ -49,19 +49,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   }
 }
 
-export function buildWhatsAppLink(
-  number: string,
-  message: string,
-  utm?: Record<string, string | undefined>
-) {
+// Plain prefilled message only. Traffic source is measured with GA4, the
+// Meta Pixel and Vercel Analytics — no "(ref: utm_...)" line in the chat.
+export function buildWhatsAppLink(number: string, message: string) {
   const digits = number.replace(/[^\d]/g, "");
-  const utmParts = utm
-    ? Object.entries(utm)
-        .filter(([, value]) => value)
-        .map(([key, value]) => `${key}=${value}`)
-    : [];
-  const fullMessage = utmParts.length
-    ? `${message}\n\n(ref: ${utmParts.join(", ")})`
-    : message;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(fullMessage)}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

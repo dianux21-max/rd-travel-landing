@@ -14,15 +14,11 @@ import {
 const GA_PREFIX = "edad_de_oro";
 const CARD_CTA = "Quiero esta opción";
 
-export default function Packages({
-  utm,
-}: {
-  utm: Record<string, string | undefined>;
-}) {
+export default function Packages() {
   const cards = packages.map((pkg) => ({
     ...pkg,
     gaOption: pkg.option,
-    whatsappLink: buildWhatsAppLink(WHATSAPP_NUMBER, whatsappMessage(pkg.option), utm),
+    whatsappLink: buildWhatsAppLink(WHATSAPP_NUMBER, whatsappMessage(pkg.option)),
   }));
 
   return (

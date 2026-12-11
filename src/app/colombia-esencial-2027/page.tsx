@@ -8,6 +8,7 @@ import {
   metaDescription,
   metaKeywords,
   formCtaLabel,
+  stickyCtaLabel,
   CONTENT_NAME,
   PAGE_PATH,
   TRIP_HINT,
@@ -88,7 +89,7 @@ export default async function ColombiaEsencial2027Page({
     utm_term: firstValue(params.utm_term),
   };
 
-  const whatsappLink = buildWhatsAppLink(WHATSAPP_NUMBER, WHATSAPP_MESSAGE, utm);
+  const whatsappLink = buildWhatsAppLink(WHATSAPP_NUMBER, WHATSAPP_MESSAGE);
 
   return (
     <>
@@ -118,7 +119,7 @@ export default async function ColombiaEsencial2027Page({
       <Footer />
       <StickyMobileCta
         text="Desde $28,900 MXN"
-        label="Informes por WhatsApp"
+        label={stickyCtaLabel}
         whatsappHref={whatsappLink}
         gaOption={CONTENT_NAME}
       />

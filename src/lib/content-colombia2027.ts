@@ -6,7 +6,7 @@ export const CONTENT_NAME = "Colombia Esencial 2027";
 export const TRIP_HINT = "Colombia Esencial 2027 desde Guadalajara (Bogotá, Cartagena, Medellín y Guatapé)";
 
 export const WHATSAPP_NUMBER = "523338144369";
-export const WHATSAPP_MESSAGE = "Hola RD Travel, me interesa Colombia Esencial 2027";
+export const WHATSAPP_MESSAGE = "Hola RD Travel, quiero el itinerario completo de Colombia Esencial 2027";
 
 // Cartagena photo cropped from the operator flyer (no baked-in text).
 export const heroImage: { src: string; alt: string } | null = {
@@ -24,7 +24,10 @@ export const priceDetail = "por persona en habitación doble o triple";
 export const priceNote = "+ tasas de combustible 50 USD por persona";
 export const deposit = "Aparta con $5,000 MXN por persona y paga en abonos";
 export const depositValidity = "Vigente en diciembre 2026";
-export const ctaLabel = "Quiero informes por WhatsApp";
+export const ctaLabel = "📩 Recibe el itinerario completo por WhatsApp";
+export const ctaNote = "Te respondemos en minutos · Sin compromiso";
+export const priceBadge = "🔥 Lugares limitados · Salidas grupales garantizadas";
+export const stickyCtaLabel = "Recibir itinerario";
 export const formCtaLabel = "Quiero mi cotización";
 
 export const metaDescription =
