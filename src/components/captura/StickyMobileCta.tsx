@@ -2,7 +2,11 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Icon } from "@iconify/react";
-import { subscribeConsent, getConsentSnapshot, getConsentServerSnapshot } from "@/lib/consent";
+import {
+  subscribeConsent,
+  getBannerVisibleSnapshot,
+  getBannerVisibleServerSnapshot,
+} from "@/lib/consent";
 
 export default function StickyMobileCta({
   text = "Cotización gratis, sin compromiso",
@@ -17,7 +21,11 @@ export default function StickyMobileCta({
   gaOption?: string;
 } = {}) {
   const [hidden, setHidden] = useState(false);
-  const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentServerSnapshot);
+  const bannerVisible = useSyncExternalStore(
+    subscribeConsent,
+    getBannerVisibleSnapshot,
+    getBannerVisibleServerSnapshot
+  );
 
   useEffect(() => {
     const form = document.getElementById("formulario");
@@ -31,8 +39,8 @@ export default function StickyMobileCta({
     return () => observer.disconnect();
   }, []);
 
-  // The cookie banner docks in this same bottom slot on mobile until answered.
-  if (consent === null) return null;
+  // The cookie banner docks in this same bottom slot on mobile while shown.
+  if (bannerVisible) return null;
 
   const linkProps = whatsappHref
     ? {

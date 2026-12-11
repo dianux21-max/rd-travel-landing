@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { subscribeConsent, getConsentSnapshot, getConsentServerSnapshot } from "@/lib/consent";
+import { subscribeConsent, getConsentSnapshot, getConsentServerSnapshot, isTrackingAllowed } from "@/lib/consent";
 
 /**
- * Runs `fire` once, as soon as marketing consent is granted and the pixel
- * script has loaded. The pixel <Script> mounts at the same moment consent
- * flips (or right after hydration), so `fire` is retried briefly until it
- * returns true. If consent is granted later on the same page, it fires then.
+ * Runs `fire` once, as soon as tracking is allowed (not rejected) and the pixel
+ * script has loaded. The pixel <Script> mounts right after hydration (or when
+ * the visitor re-enables cookies), so `fire` is retried briefly until it
+ * returns true.
  */
 export function useFireWhenPixelReady(fire: () => boolean, enabled = true) {
   const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentServerSnapshot);
@@ -18,7 +18,7 @@ export function useFireWhenPixelReady(fire: () => boolean, enabled = true) {
   });
 
   useEffect(() => {
-    if (!enabled || consent !== "granted" || doneRef.current) return;
+    if (!enabled || consent === "pending" || !isTrackingAllowed(consent) || doneRef.current) return;
 
     const attempt = () => {
       if (doneRef.current) return true;

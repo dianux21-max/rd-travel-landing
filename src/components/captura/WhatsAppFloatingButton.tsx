@@ -2,7 +2,11 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Icon } from "@iconify/react";
-import { subscribeConsent, getConsentSnapshot, getConsentServerSnapshot } from "@/lib/consent";
+import {
+  subscribeConsent,
+  getBannerVisibleSnapshot,
+  getBannerVisibleServerSnapshot,
+} from "@/lib/consent";
 
 export default function WhatsAppFloatingButton({
   href,
@@ -12,7 +16,11 @@ export default function WhatsAppFloatingButton({
   gaOption?: string;
 }) {
   const [formVisible, setFormVisible] = useState(false);
-  const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentServerSnapshot);
+  const bannerVisible = useSyncExternalStore(
+    subscribeConsent,
+    getBannerVisibleSnapshot,
+    getBannerVisibleServerSnapshot
+  );
 
   useEffect(() => {
     const form = document.getElementById("formulario");
@@ -26,8 +34,8 @@ export default function WhatsAppFloatingButton({
     return () => observer.disconnect();
   }, []);
 
-  // On mobile, defer to the cookie banner docked at the bottom until answered.
-  const showOnMobile = formVisible && consent !== null;
+  // On mobile, defer to the cookie banner docked at the bottom while shown.
+  const showOnMobile = formVisible && !bannerVisible;
 
   return (
     <a
@@ -38,8 +46,11 @@ export default function WhatsAppFloatingButton({
       data-track="whatsapp_click"
       data-ga-location="flotante"
       data-ga-option={gaOption}
-      className={`tap-target fixed right-4 bottom-6 z-40 h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-105 sm:right-6 sm:bottom-6 ${
+      className={`tap-target fixed right-4 bottom-6 z-40 h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-105 sm:right-6 ${
         showOnMobile ? "flex" : "hidden sm:flex"
+      } ${
+        // While the cookie notice is up (tablet/desktop), float above it.
+        bannerVisible ? "sm:bottom-32" : "sm:bottom-6"
       }`}
       style={{ background: "var(--green)" }}
     >

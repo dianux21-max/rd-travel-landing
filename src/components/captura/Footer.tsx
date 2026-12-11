@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import Container from "@/components/ui/Container";
 import { legal, socialLinks } from "@/lib/content";
+import CookiePreferencesLink from "@/components/CookiePreferencesLink";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -61,6 +62,8 @@ export default function Footer() {
           <a href="/terminos" className="tap-target underline-offset-4 hover:underline">
             Términos y condiciones
           </a>
+          <span aria-hidden="true">·</span>
+          <CookiePreferencesLink className="tap-target underline-offset-4 hover:underline" />
         </div>
         <p className="text-xs text-[var(--ink-faint)]">
           © {year} RD Travel. Todos los derechos reservados.

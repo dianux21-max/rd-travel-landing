@@ -84,12 +84,20 @@ export default function PrivacyPage() {
                 Cookies
               </h2>
               <p className="mt-2">
-                Usamos cookies propias para recordar tu preferencia de
-                cookies, y de terceros (Meta, TikTok) para medir el
-                rendimiento de nuestras campañas, solo si diste tu
-                consentimiento en el aviso correspondiente. Puedes retirar
-                tu consentimiento en cualquier momento borrando las cookies
-                de tu navegador.
+                Usamos Google Analytics y el Pixel de Meta (Facebook e
+                Instagram) para medir las visitas a este sitio y mejorar
+                nuestros anuncios. Estas herramientas usan cookies y se
+                activan al entrar al sitio; te lo avisamos con un mensaje en
+                la parte inferior de la pantalla.
+              </p>
+              <p className="mt-2">
+                Puedes rechazarlas cuando quieras con el botón
+                &ldquo;Rechazar&rdquo; de ese aviso, o desde
+                &ldquo;Preferencias de cookies&rdquo; en el pie de página.
+                Al rechazarlas dejamos de medir tu visita, borramos las
+                cookies de Google Analytics y de Meta que se hayan guardado
+                y recordamos tu decisión en tus próximas visitas. También
+                usamos una cookie propia solo para recordar esa decisión.
               </p>
               <p className="mt-2">
                 Usamos Vercel Web Analytics para contar visitas de forma

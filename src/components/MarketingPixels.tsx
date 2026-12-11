@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Script from "next/script";
-import { subscribeConsent, getConsentSnapshot, getConsentServerSnapshot } from "@/lib/consent";
+import { subscribeConsent, getConsentSnapshot, getConsentServerSnapshot, isTrackingAllowed } from "@/lib/consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
@@ -11,7 +11,9 @@ const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 export default function MarketingPixels({ nonce }: { nonce?: string }) {
   const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentServerSnapshot);
 
-  if (consent !== "granted") return null;
+  // Notice + opt-out: load unless the visitor rejected. ("pending" on the
+  // server, so nothing is injected before the client reads the cookie.)
+  if (consent === "pending" || !isTrackingAllowed(consent)) return null;
 
   return (
     <>

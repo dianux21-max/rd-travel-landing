@@ -1,6 +1,6 @@
 "use client";
 
-import { getConsentSnapshot } from "@/lib/consent";
+import { getConsentSnapshot, isTrackingAllowed } from "@/lib/consent";
 
 declare global {
   interface Window {
@@ -10,7 +10,7 @@ declare global {
 }
 
 /**
- * Fires a standard Meta Pixel event, only with marketing consent and once
+ * Fires a standard Meta Pixel event, unless the visitor rejected cookies, once
  * the pixel script is loaded (see MarketingPixels.tsx). Returns false if it
  * couldn't fire (yet). `eventID` lets Meta deduplicate repeats.
  */
@@ -19,7 +19,7 @@ export function trackMetaEvent(
   params?: Record<string, string | number>,
   eventID?: string
 ): boolean {
-  if (getConsentSnapshot() !== "granted") return false;
+  if (!isTrackingAllowed(getConsentSnapshot())) return false;
   if (typeof window.fbq !== "function") return false;
   if (eventID) {
     window.fbq("track", event, params, { eventID });

@@ -1,12 +1,30 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Icon } from "@iconify/react";
-import { subscribeConsent, getConsentSnapshot, getConsentServerSnapshot, writeConsent } from "@/lib/consent";
+import {
+  subscribeConsent,
+  getConsentSnapshot,
+  getConsentServerSnapshot,
+  getBannerVisibleSnapshot,
+  getBannerVisibleServerSnapshot,
+  writeConsent,
+  deleteTrackingCookies,
+} from "@/lib/consent";
 
+// Cookie notice with opt-out: tracking already runs; "Rechazar" stops it.
 export default function CookieConsent() {
   const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentServerSnapshot);
-  const visible = consent === null;
+  const visible = useSyncExternalStore(
+    subscribeConsent,
+    getBannerVisibleSnapshot,
+    getBannerVisibleServerSnapshot
+  );
+
+  // A visitor who rejected earlier: make sure no leftover _ga/_fbp remain.
+  useEffect(() => {
+    if (consent === "denied") deleteTrackingCookies();
+  }, [consent]);
 
   if (!visible) return null;
 
@@ -15,42 +33,36 @@ export default function CookieConsent() {
       role="dialog"
       aria-live="polite"
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-0 z-50 mx-auto flex max-w-3xl flex-col gap-1.5 rounded-[var(--radius-lg)] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] p-2.5 shadow-[var(--shadow-soft)] sm:bottom-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:p-5"
+      className="fixed inset-x-3 bottom-0 z-50 mx-auto flex max-w-3xl items-center justify-between gap-2.5 rounded-[var(--radius-lg)] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] p-2.5 shadow-[var(--shadow-soft)] sm:bottom-3 sm:gap-3 sm:p-4"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
-      <p className="flex items-center gap-2 text-xs text-[var(--ink-muted)] sm:items-start sm:text-sm">
+      <p className="flex items-start gap-2 text-xs text-[var(--ink-muted)] sm:text-sm">
         <Icon icon="solar:cookie-bold-duotone" width={18} height={18} className="shrink-0 text-[var(--amber)] sm:w-[22px] sm:h-[22px]" />
-        <span className="sm:hidden">
-          Usamos cookies para mejorar tu experiencia.{" "}
+        <span>
+          Usamos cookies para medir visitas y mejorar nuestros anuncios. Puedes
+          rechazarlas cuando quieras.{" "}
           <a href="/aviso-de-privacidad" className="underline underline-offset-2">
             Más info
           </a>
           .
         </span>
-        <span className="hidden sm:inline">
-          Usamos cookies propias y de terceros para medir el rendimiento de esta
-          página y mostrarte anuncios relevantes. Puedes leer más en nuestro{" "}
-          <a href="/aviso-de-privacidad" className="underline underline-offset-2">
-            aviso de privacidad
-          </a>
-          .
-        </span>
       </p>
-      <div className="flex shrink-0 gap-2">
+      {/* Mobile: buttons stacked on the right to keep the notice short. */}
+      <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row sm:gap-2">
         <button
           type="button"
           onClick={() => writeConsent("denied")}
-          className="tap-target rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[var(--ink-muted)] hover:bg-white/5"
+          className="min-h-8 rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:bg-white/5 sm:min-h-10 sm:py-2"
         >
           Rechazar
         </button>
         <button
           type="button"
           onClick={() => writeConsent("granted")}
-          className="tap-target rounded-full px-4 py-2 text-xs font-bold text-white"
+          className="min-h-8 rounded-full px-4 py-1.5 text-xs font-bold text-white sm:min-h-10 sm:py-2"
           style={{ background: "linear-gradient(120deg, var(--brand), var(--brand-2))" }}
         >
-          Aceptar
+          Entendido
         </button>
       </div>
     </div>

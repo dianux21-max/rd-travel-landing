@@ -12,7 +12,7 @@ export default function Hero({
   subheadline: string;
 }) {
   return (
-    <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <section className="relative overflow-hidden pt-6 pb-20 sm:pt-24 sm:pb-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[140%]"
